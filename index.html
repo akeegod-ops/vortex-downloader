@@ -50,7 +50,7 @@
       <section class="hero">
         <div class="eyebrow">Herramientas para tus enlaces</div>
         <h1>Tus videos y enlaces.<br><span class="grad">En un solo lugar.</span></h1>
-        <p class="sub">Una forma sencilla de identificar enlaces de TikTok y X, consultar las opciones disponibles y encontrar guías para guardar contenido que tengas derecho a utilizar.</p>
+        <p class="sub">Una forma sencilla de identificar enlaces de TikTok, X e Instagram y consultar opciones para guardar contenido propio o que tengas autorización para utilizar.</p>
       </section>
 
       <!-- Espacio reservado. No insertar anuncios hasta contar con aprobación de AdSense y verificar políticas. -->
@@ -60,6 +60,7 @@
         <div class="tabs">
           <button class="tab active" data-platform="tiktok" type="button">♪ TikTok</button>
           <button class="tab" data-platform="x" type="button">𝕏 X / Twitter</button>
+          <button class="tab" data-platform="instagram" type="button">◎ Instagram</button>
         </div>
         <form id="linkForm">
           <label for="videoUrl">PEGA EL ENLACE PÚBLICO</label>
@@ -89,7 +90,7 @@
       </section>
 
       <section class="features">
-        <article class="feature"><span>↗</span><b>Enlaces claros</b><p>Identifica si el enlace corresponde a TikTok o X y abre su publicación original.</p></article>
+        <article class="feature"><span>↗</span><b>Enlaces claros</b><p>Identifica enlaces de TikTok, X e Instagram y abre su publicación original.</p></article>
         <article class="feature"><span>▣</span><b>Uso responsable</b><p>Consulta opciones oficiales y respeta los permisos del creador y de la plataforma.</p></article>
         <article class="feature"><span>◇</span><b>Guías gratuitas</b><p>Aprende a guardar y gestionar tus propios videos y archivos autorizados.</p></article>
       </section>
@@ -99,6 +100,7 @@
         <div class="guidegrid">
           <article class="guide"><b>Cómo guardar tus videos de TikTok</b><p>Guía para usar las opciones disponibles en la aplicación y conservar tus propias publicaciones.</p></article>
           <article class="guide"><b>Cómo guardar contenido en X</b><p>Conoce las opciones de la plataforma y cómo conservar archivos que tengas autorización para descargar.</p></article>
+          <article class="guide"><b>Instagram: Reels, historias y publicaciones</b><p>Consulta las opciones oficiales para guardar tus propios contenidos. Las historias privadas o de otras personas requieren permiso y no se pueden desbloquear desde Vortex.</p></article>
         </div>
       </section>
     </main>
@@ -120,7 +122,7 @@
     tabs.forEach(tab => tab.addEventListener("click", () => {
       platform = tab.dataset.platform;
       tabs.forEach(t => t.classList.toggle("active", t === tab));
-      input.placeholder = platform === "tiktok" ? "https://www.tiktok.com/..." : "https://x.com/...";
+      input.placeholder = platform === "tiktok" ? "https://www.tiktok.com/..." : platform === "instagram" ? "https://www.instagram.com/reel/..." : "https://x.com/...";
       result.style.display = "none";
     }));
 
@@ -174,19 +176,36 @@
       const host = url.hostname.toLowerCase().replace(/^www\./, "");
       const valid = platform === "tiktok"
         ? (host === "tiktok.com" || host.endsWith(".tiktok.com"))
-        : (host === "x.com" || host.endsWith(".x.com") || host === "twitter.com" || host.endsWith(".twitter.com"));
+        : platform === "instagram"
+          ? (host === "instagram.com" || host.endsWith(".instagram.com"))
+          : (host === "x.com" || host.endsWith(".x.com") || host === "twitter.com" || host.endsWith(".twitter.com"));
       if (!valid || url.protocol !== "https:") {
-        result.textContent = platform === "tiktok" ? "Ese no parece ser un enlace HTTPS de TikTok. Cambia de pestaña si el enlace es de X." : "Ese no parece ser un enlace HTTPS de X/Twitter. Cambia de pestaña si el enlace es de TikTok.";
+        result.textContent = platform === "tiktok"
+          ? "Ese no parece ser un enlace HTTPS de TikTok. Cambia de pestaña si es de otra plataforma."
+          : platform === "instagram"
+            ? "Ese no parece ser un enlace HTTPS de Instagram. Usa un enlace de instagram.com."
+            : "Ese no parece ser un enlace HTTPS de X/Twitter. Cambia de pestaña si es de otra plataforma.";
         result.style.display = "block"; return;
       }
       result.replaceChildren();
       const heading = document.createElement("strong");
-      heading.textContent = platform === "tiktok" ? "Enlace de TikTok reconocido." : "Enlace de X reconocido.";
+      heading.textContent = platform === "tiktok" ? "Enlace de TikTok reconocido." : platform === "instagram" ? "Enlace de Instagram reconocido." : "Enlace de X reconocido.";
       result.appendChild(heading);
       const note = document.createElement("p");
-      note.textContent = platform === "tiktok"
-        ? "Si el creador permite las descargas, abre la publicación, toca Compartir y elige Guardar video. Si esa opción no aparece, la descarga no está habilitada; Vortex no la desbloquea. Para tus propios videos, usa las opciones de guardado de TikTok o TikTok Studio."
-        : "Abre la publicación y revisa las opciones disponibles en X. Si no existe una opción oficial para guardar el video, solicita permiso al autor y utiliza únicamente una copia que tengas derecho a conservar.";
+      if (platform === "tiktok") {
+        note.textContent = "Si el creador permite las descargas, abre la publicación, toca Compartir y elige Guardar video. Si esa opción no aparece, la descarga no está habilitada; Vortex no la desbloquea. Para tus propios videos, usa las opciones de guardado de TikTok o TikTok Studio.";
+      } else if (platform === "instagram") {
+        const path = url.pathname.toLowerCase();
+        if (path.startsWith("/stories/")) {
+          note.textContent = "Es un enlace de historia. Las historias pueden ser temporales o privadas. Para guardar una historia propia, usa el archivo o las opciones de descarga de tu cuenta de Instagram. Para contenido de otra persona, solicita permiso; Vortex no accede a historias privadas ni evita restricciones.";
+        } else if (path.startsWith("/reel/") || path.startsWith("/reels/")) {
+          note.textContent = "Es un enlace de Reel. Si el creador habilitó la descarga, utiliza la opción Compartir o Descargar de Instagram. Si no aparece, pide permiso al autor. Vortex reconoce el enlace, pero no desbloquea descargas restringidas.";
+        } else {
+          note.textContent = "Es un enlace de Instagram. Para publicaciones propias, utiliza las opciones oficiales de descarga o exportación de tu cuenta. Para contenido de otras personas, guarda o descarga solo si Instagram lo permite y tienes autorización.";
+        }
+      } else {
+        note.textContent = "Abre la publicación y revisa las opciones disponibles en X. Si no existe una opción oficial para guardar el video, solicita permiso al autor y utiliza únicamente una copia que tengas derecho a conservar.";
+      }
       result.appendChild(note);
       const link = document.createElement("a");
       link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer";
