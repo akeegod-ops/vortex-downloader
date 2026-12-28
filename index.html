@@ -74,6 +74,20 @@
 
       <div class="ad-slot" aria-label="Espacio reservado para publicidad">ESPACIO PUBLICITARIO · SE ACTIVARÁ TRAS LA APROBACIÓN</div>
 
+
+      <section class="card" id="localSaver" aria-label="Guardar un video desde tu dispositivo" style="margin-top:24px">
+        <div class="eyebrow">Herramienta local</div>
+        <h2 style="margin:8px 0 6px">Guarda un video de tu dispositivo</h2>
+        <p class="hint" style="font-size:14px;margin:0 0 18px">Selecciona un video propio o autorizado. Se procesa en tu navegador y no se envía a Vortex.</p>
+        <label for="localVideo">SELECCIONA UN ARCHIVO DE VIDEO</label>
+        <input class="url" id="localVideo" type="file" accept="video/*" style="width:100%;padding:12px">
+        <p class="hint" id="fileInfo" aria-live="polite">Formatos compatibles según tu navegador. Tamaño máximo: 500 MB.</p>
+        <div id="localPreview" style="display:none;margin-top:14px">
+          <video id="previewVideo" controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#05080e"></video>
+          <a class="btn" id="downloadLocal" href="#" download style="display:block;text-align:center;text-decoration:none;margin-top:12px">Descargar mi video</a>
+        </div>
+      </section>
+
       <section class="features">
         <article class="feature"><span>↗</span><b>Enlaces claros</b><p>Identifica si el enlace corresponde a TikTok o X y abre su publicación original.</p></article>
         <article class="feature"><span>▣</span><b>Uso responsable</b><p>Consulta opciones oficiales y respeta los permisos del creador y de la plataforma.</p></article>
@@ -109,6 +123,47 @@
       input.placeholder = platform === "tiktok" ? "https://www.tiktok.com/..." : "https://x.com/...";
       result.style.display = "none";
     }));
+
+    // Guardado local: el archivo permanece en el dispositivo del usuario.
+    const localInput = document.getElementById("localVideo");
+    const fileInfo = document.getElementById("fileInfo");
+    const localPreview = document.getElementById("localPreview");
+    const previewVideo = document.getElementById("previewVideo");
+    const downloadLocal = document.getElementById("downloadLocal");
+    let localObjectUrl = null;
+    localInput.addEventListener("change", () => {
+      const file = localInput.files && localInput.files[0];
+      if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+      localObjectUrl = null;
+      localPreview.style.display = "none";
+      previewVideo.removeAttribute("src");
+      previewVideo.load();
+      if (!file) {
+        fileInfo.textContent = "Formatos compatibles según tu navegador. Tamaño máximo: 500 MB.";
+        return;
+      }
+      if (!file.type.startsWith("video/")) {
+        fileInfo.textContent = "Selecciona un archivo de video válido.";
+        localInput.value = "";
+        return;
+      }
+      if (file.size > 500 * 1024 * 1024) {
+        fileInfo.textContent = "El archivo supera el límite de 500 MB. Elige un video más pequeño.";
+        localInput.value = "";
+        return;
+      }
+      localObjectUrl = URL.createObjectURL(file);
+      previewVideo.src = localObjectUrl;
+      downloadLocal.href = localObjectUrl;
+      const safeName = file.name.replace(/[\\/<>:"|?*]/g, "_") || "video";
+      downloadLocal.download = safeName;
+      fileInfo.textContent = safeName + " · " + (file.size / (1024 * 1024)).toFixed(1) + " MB · Listo para guardar.";
+      localPreview.style.display = "block";
+    });
+    window.addEventListener("pagehide", () => {
+      if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+    });
+
     document.getElementById("linkForm").addEventListener("submit", event => {
       event.preventDefault();
       let url;
