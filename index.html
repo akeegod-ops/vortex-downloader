@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Vortex Downloader: herramientas y guías para gestionar enlaces de TikTok y X de forma responsable.">
+  <title>Vortex Downloader — Tus enlaces, en un solo lugar</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#17243a;--line:#25334b;--muted:#a6b3c8;--text:#f4f7ff;--blue:#3978ff;--cyan:#51d5e8}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c3156 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#9fc0ff} .wrap{width:min(1040px,92%);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em}
+    .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#6d4bff);box-shadow:0 8px 30px #3978ff55}
+    .pill{font-size:12px;color:#9be7c0;border:1px solid #286448;background:#10271f;padding:5px 10px;border-radius:999px}
+    main{padding:48px 0 70px}.hero{text-align:center;max-width:760px;margin:0 auto 34px}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(38px,7vw,66px);line-height:1.04;letter-spacing:-.045em;margin:14px 0}
+    .grad{background:linear-gradient(90deg,#fff,#9ebeff 55%,#67ddec);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:17px;max-width:610px;margin:0 auto}
+    .ad-slot{border:1px dashed #3a4963;background:#0e1523;color:#8594ad;border-radius:14px;text-align:center;padding:16px;margin:26px auto;max-width:760px;font-size:11px;letter-spacing:.12em}
+    .card{max-width:760px;margin:auto;padding:26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#141f32ee,#0f1726ee);box-shadow:0 25px 80px #0007}
+    .tabs{display:flex;gap:8px;margin-bottom:20px}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#0c1422;color:var(--muted);padding:12px;font-weight:700;cursor:pointer}
+    .tab.active{background:#1a2b49;border-color:#477bda;color:#fff}
+    label{display:block;color:#dce6f8;font-size:13px;font-weight:700;margin:0 0 9px}
+    .inputrow{display:flex;gap:10px}.url{min-width:0;flex:1;background:#09111e;border:1px solid #2b3a54;border-radius:12px;padding:15px;color:#fff;font:inherit;outline:none}
+    .url:focus{border-color:#5d91ff;box-shadow:0 0 0 3px #3978ff22}
+    .btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(135deg,#3978ff,#6652e8);color:white;font-weight:800;cursor:pointer}
+    .btn:hover{filter:brightness(1.1)} .hint{color:#8e9db5;font-size:12px;margin:11px 0 0}
+    .result{display:none;margin-top:18px;padding:15px;border-radius:13px;background:#0b1c25;border:1px solid #1c5b61;color:#c7f7f0}
+    .result a{display:inline-block;margin-top:8px;font-weight:700}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px auto;max-width:900px}
+    .feature{border:1px solid var(--line);background:#101827;border-radius:16px;padding:18px}.feature b{display:block;margin:7px 0}.feature p{color:var(--muted);font-size:13px;margin:0}
+    .guides{max-width:900px;margin:45px auto 0}.guides h2{font-size:25px}.guidegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .guide{padding:18px;border:1px solid var(--line);border-radius:15px;background:#101827}.guide p{color:var(--muted);font-size:14px}
+    footer{border-top:1px solid #1e2a3e;padding:24px 0 36px;color:#8492a8;font-size:12px}
+    footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+    @media(max-width:650px){main{padding-top:28px}.card{padding:18px}.inputrow{flex-direction:column}.btn{width:100%}.features{grid-template-columns:1fr}.guidegrid{grid-template-columns:1fr}.ad-slot{margin:18px auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="mark">↧</span><span>VORTEX</span></div>
+      <span class="pill">GRATUITO</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Herramientas para tus enlaces</div>
+        <h1>Tus videos y enlaces.<br><span class="grad">En un solo lugar.</span></h1>
+        <p class="sub">Una forma sencilla de identificar enlaces de TikTok y X, consultar las opciones disponibles y encontrar guías para guardar contenido que tengas derecho a utilizar.</p>
+      </section>
+
+      <!-- Espacio reservado. No insertar anuncios hasta contar con aprobación de AdSense y verificar políticas. -->
+      <div class="ad-slot" aria-label="Espacio reservado para publicidad">ESPACIO PUBLICITARIO · SE ACTIVARÁ TRAS LA APROBACIÓN</div>
+
+      <section class="card" aria-label="Comprobador de enlaces">
+        <div class="tabs">
+          <button class="tab active" data-platform="tiktok" type="button">♪ TikTok</button>
+          <button class="tab" data-platform="x" type="button">𝕏 X / Twitter</button>
+        </div>
+        <form id="linkForm">
+          <label for="videoUrl">PEGA EL ENLACE PÚBLICO</label>
+          <div class="inputrow">
+            <input class="url" id="videoUrl" type="url" placeholder="https://www.tiktok.com/..." autocomplete="url" required>
+            <button class="btn" type="submit">Comprobar enlace</button>
+          </div>
+          <p class="hint">Vortex no elimina marcas de agua, no evade restricciones y no descarga contenido sin autorización.</p>
+        </form>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="ad-slot" aria-label="Espacio reservado para publicidad">ESPACIO PUBLICITARIO · SE ACTIVARÁ TRAS LA APROBACIÓN</div>
+
+      <section class="features">
+        <article class="feature"><span>↗</span><b>Enlaces claros</b><p>Identifica si el enlace corresponde a TikTok o X y abre su publicación original.</p></article>
+        <article class="feature"><span>▣</span><b>Uso responsable</b><p>Consulta opciones oficiales y respeta los permisos del creador y de la plataforma.</p></article>
+        <article class="feature"><span>◇</span><b>Guías gratuitas</b><p>Aprende a guardar y gestionar tus propios videos y archivos autorizados.</p></article>
+      </section>
+
+      <section class="guides">
+        <h2>Centro de ayuda</h2>
+        <div class="guidegrid">
+          <article class="guide"><b>Cómo guardar tus videos de TikTok</b><p>Guía para usar las opciones disponibles en la aplicación y conservar tus propias publicaciones.</p></article>
+          <article class="guide"><b>Cómo guardar contenido en X</b><p>Conoce las opciones de la plataforma y cómo conservar archivos que tengas autorización para descargar.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos de uso</a>
+        <a href="contact.html">Contacto</a>
+      </nav>
+      Vortex Downloader es un proyecto independiente y no está afiliado a TikTok, X ni sus empresas relacionadas.
+    </footer>
+  </div>
+  <script>
+    let platform = "tiktok";
+    const tabs = document.querySelectorAll(".tab");
+    const input = document.getElementById("videoUrl");
+    const result = document.getElementById("result");
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      platform = tab.dataset.platform;
+      tabs.forEach(t => t.classList.toggle("active", t === tab));
+      input.placeholder = platform === "tiktok" ? "https://www.tiktok.com/..." : "https://x.com/...";
+      result.style.display = "none";
+    }));
+    document.getElementById("linkForm").addEventListener("submit", event => {
+      event.preventDefault();
+      let url;
+      try { url = new URL(input.value.trim()); } catch {
+        result.textContent = "Introduce un enlace válido.";
+        result.style.display = "block"; return;
+      }
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      const valid = platform === "tiktok"
+        ? (host === "tiktok.com" || host.endsWith(".tiktok.com"))
+        : (host === "x.com" || host.endsWith(".x.com") || host === "twitter.com" || host.endsWith(".twitter.com"));
+      if (!valid || url.protocol !== "https:") {
+        result.textContent = platform === "tiktok" ? "Ese no parece ser un enlace HTTPS de TikTok. Cambia de pestaña si el enlace es de X." : "Ese no parece ser un enlace HTTPS de X/Twitter. Cambia de pestaña si el enlace es de TikTok.";
+        result.style.display = "block"; return;
+      }
+      result.innerHTML = "Enlace reconocido. Para consultar las opciones permitidas, abre la publicación original:<br>";
+      const link = document.createElement("a");
+      link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "Abrir publicación original ↗";
+      result.appendChild(link);
+      result.style.display = "block";
+    });
+  </script>
+</body>
+</html>
