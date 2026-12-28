@@ -199,7 +199,7 @@
         if (path.startsWith("/stories/")) {
           note.textContent = "Es un enlace de historia. Las historias pueden ser temporales o privadas. Para guardar una historia propia, usa el archivo o las opciones de descarga de tu cuenta de Instagram. Para contenido de otra persona, solicita permiso; Vortex no accede a historias privadas ni evita restricciones.";
         } else if (path.startsWith("/reel/") || path.startsWith("/reels/")) {
-          note.textContent = "Es un enlace de Reel. Si el creador habilitó la descarga, utiliza la opción Compartir o Descargar de Instagram. Si no aparece, pide permiso al autor. Vortex reconoce el enlace, pero no desbloquea descargas restringidas.";
+          note.textContent = "Es un enlace de Reel. Si en Instagram aparece la opción Descargar, puedes usarla: abre el Reel en la aplicación, toca Compartir y elige Descargar. Si el botón está disponible, no necesitas pedir permiso adicional dentro de Instagram. Vortex reconoce el enlace y te lleva a la publicación, pero todavía no descarga el archivo directamente.";
         } else {
           note.textContent = "Es un enlace de Instagram. Para publicaciones propias, utiliza las opciones oficiales de descarga o exportación de tu cuenta. Para contenido de otras personas, guarda o descarga solo si Instagram lo permite y tienes autorización.";
         }
