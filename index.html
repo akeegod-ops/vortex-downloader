@@ -29,7 +29,7 @@
     .btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(135deg,#3978ff,#6652e8);color:white;font-weight:800;cursor:pointer}
     .btn:hover{filter:brightness(1.1)} .hint{color:#8e9db5;font-size:12px;margin:11px 0 0}
     .result{display:none;margin-top:18px;padding:15px;border-radius:13px;background:#0b1c25;border:1px solid #1c5b61;color:#c7f7f0}
-    .result a{display:inline-block;margin-top:8px;font-weight:700}
+    .result a{display:inline-block;margin-top:8px;font-weight:700}.result p{margin:9px 0 0;color:#b9d9d5;font-size:14px}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px auto;max-width:900px}
     .feature{border:1px solid var(--line);background:#101827;border-radius:16px;padding:18px}.feature b{display:block;margin:7px 0}.feature p{color:var(--muted);font-size:13px;margin:0}
     .guides{max-width:900px;margin:45px auto 0}.guides h2{font-size:25px}.guidegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -124,7 +124,15 @@
         result.textContent = platform === "tiktok" ? "Ese no parece ser un enlace HTTPS de TikTok. Cambia de pestaña si el enlace es de X." : "Ese no parece ser un enlace HTTPS de X/Twitter. Cambia de pestaña si el enlace es de TikTok.";
         result.style.display = "block"; return;
       }
-      result.innerHTML = "Enlace reconocido. Para consultar las opciones permitidas, abre la publicación original:<br>";
+      result.replaceChildren();
+      const heading = document.createElement("strong");
+      heading.textContent = platform === "tiktok" ? "Enlace de TikTok reconocido." : "Enlace de X reconocido.";
+      result.appendChild(heading);
+      const note = document.createElement("p");
+      note.textContent = platform === "tiktok"
+        ? "Si el creador permite las descargas, abre la publicación, toca Compartir y elige Guardar video. Si esa opción no aparece, la descarga no está habilitada; Vortex no la desbloquea. Para tus propios videos, usa las opciones de guardado de TikTok o TikTok Studio."
+        : "Abre la publicación y revisa las opciones disponibles en X. Si no existe una opción oficial para guardar el video, solicita permiso al autor y utiliza únicamente una copia que tengas derecho a conservar.";
+      result.appendChild(note);
       const link = document.createElement("a");
       link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer";
       link.textContent = "Abrir publicación original ↗";
